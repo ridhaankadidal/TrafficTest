@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive FastAPI maze solver">
+    <title>Maze Lab - Shortest Route Finder</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Maze Lab home">
+            <span class="brand-mark">M</span>
+            <span>Maze Lab</span>
+        </a>
+        <span class="tech-pill">FastAPI + Python</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Interactive computer science project</p>
+                <h1>Find the shortest path through a maze.</h1>
+                <p class="hero-copy">
+                    Edit the maze, then let Python's breadth-first search
+                    calculate the fewest possible moves.
+                </p>
+            </div>
+            <div class="hero-card">
+                <span class="hero-card-label">Algorithm</span>
+                <strong>Breadth-first search</strong>
+                <span>Checks each route in shortest-first order.</span>
+            </div>
+        </section>
+
+        <section class="workspace" aria-label="Maze workspace">
+            <aside class="control-panel">
+                <div>
+                    <p class="panel-label">Edit tools</p>
+                    <h2>Build your maze</h2>
+                    <p>Choose a tool and click a square.</p>
+                </div>
+
+                <div class="tool-grid">
+                    <button class="tool-button selected" data-tool="wall">
+                        <span class="tool-icon wall-icon"></span>
+                        <span>Wall</span>
+                    </button>
+                    <button class="tool-button" data-tool="start">
+                        <span class="tool-icon start-icon">S</span>
+                        <span>Start</span>
+                    </button>
+                    <button class="tool-button" data-tool="exit">
+                        <span class="tool-icon exit-icon">E</span>
+                        <span>Exit</span>
+                    </button>
+                </div>
+
+                <label class="speed-control" for="speed">
+                    <span>
+                        <strong>Car speed</strong>
+                        <span id="speed-value">Normal</span>
+                    </span>
+                    <input id="speed" type="range" min="80" max="500" step="20" value="250">
+                </label>
+
+                <div class="action-stack">
+                    <button id="solve" class="primary-button">
+                        <span>Find shortest route</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                    <button id="reset" class="secondary-button">Reset maze</button>
+                </div>
+
+                <div class="legend">
+                    <span><i class="legend-start"></i>Start</span>
+                    <span><i class="legend-exit"></i>Exit</span>
+                    <span><i class="legend-wall"></i>Wall</span>
+                    <span><i class="legend-route"></i>Route</span>
+                </div>
+            </aside>
+
+            <div class="maze-panel">
+                <div class="maze-heading">
+                    <div>
+                        <p class="panel-label">Live maze</p>
+                        <h2>Shortest route visualizer</h2>
+                    </div>
+                    <div id="status" class="status-pill" role="status" aria-live="polite">
+                        Ready
+                    </div>
+                </div>
+
+                <div class="maze-scroll">
+                    <div id="maze" class="maze" aria-label="Editable maze"></div>
+                </div>
+
+                <div id="result" class="result-card" aria-live="polite">
+                    <span class="result-icon">?</span>
+                    <div>
+                        <strong>Waiting for a route</strong>
+                        <p>Click "Find shortest route" to ask the Python API.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="learning-section">
+            <div>
+                <p class="eyebrow">How it works</p>
+                <h2>One queue, one shortest route.</h2>
+            </div>
+            <div class="steps">
+                <article>
+                    <span>01</span>
+                    <h3>Explore</h3>
+                    <p>The Python solver checks neighboring squares.</p>
+                </article>
+                <article>
+                    <span>02</span>
+                    <h3>Remember</h3>
+                    <p>It records the previous square for every position.</p>
+                </article>
+                <article>
+                    <span>03</span>
+                    <h3>Rebuild</h3>
+                    <p>When it reaches E, it rebuilds the shortest path.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
